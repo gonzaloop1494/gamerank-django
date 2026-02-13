@@ -1,0 +1,8 @@
+{% extends 'games/base.html' %}
+{% block content %}
+<h2>Perfil de {{ request.user.username }}</h2>
+<p>Número de juegos votados: {{ num_voted }}</p>
+<p>Puntuación media: {{ avg_rating }}</p>
+<a href="{% url 'user_voted_games' %}">Ver juegos votados</a><br>
+<a href="{% url 'user_followed_games' %}">Ver juegos seguidos</a>
+{% endblock %}

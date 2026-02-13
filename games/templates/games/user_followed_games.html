@@ -1,0 +1,34 @@
+{% extends 'games/base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Juegos que sigues</h2>
+<ul class="list-group">
+  {% for game in games %}
+    <li class="list-group-item d-flex align-items-center">
+      <!-- Miniatura -->
+      <div class="me-3" style="min-width: 100px;">
+        {% if game.thumbnail %}
+          <img src="{{ game.thumbnail }}" alt="{{ game.title }}" class="img-thumbnail" style="width: 100px; height: auto;">
+        {% else %}
+          <img src="{% static 'img/default_cover_game.jpg' %}" alt="Sin imagen" class="img-thumbnail" style="width: 100px; height: auto;">
+        {% endif %}
+      </div>
+
+      <!-- Detalles del juego -->
+      <div class="flex-grow-1">
+        <strong>{{ game.title }}</strong><br>
+        Género: {{ game.genre }} | Plataforma: {{ game.platform }}<br>
+        Media: {{ game.avg_rating|floatformat:1|default:"Sin votos" }}<br>
+        [<a href="{% url 'game_detail' game.id %}">Ver detalles</a>]
+        <form action="{% url 'toggle_follow_game' game.id %}" method="post" class="d-inline">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-sm btn-outline-danger">Dejar de seguir</button>
+        </form>
+      </div>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No sigues ningún juego.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'games/base.html' %}
+
+{% block content %}
+<h2>Ayuda y documentación</h2>
+
+<p><strong>¿Qué es GameRank?</strong></p>
+<p>GameRank es una plataforma web donde los usuarios pueden explorar, puntuar y comentar videojuegos. La información se obtiene desde un fichero XML y APIs públicas, y cada juego tiene su propia página de detalles.</p>
+
+<hr>
+
+<h3>¿Qué puedes hacer en GameRank?</h3>
+<ul>
+  <li>Explorar juegos ordenados por puntuación media.</li>
+  <li>Iniciar sesión para valorar juegos del 0 al 5.</li>
+  <li>Escribir y ver comentarios sobre cada juego.</li>
+  <li>Seguir tus juegos favoritos para tenerlos a mano.</li>
+  <li>Ver tu perfil, puntuaciones y configuración personal.</li>
+  <li>Personalizar el tamaño y tipo de letra de la interfaz.</li>
+</ul>
+
+<hr>
+
+<h3>¿Cómo funciona la autenticación?</h3>
+<p>Para acceder a la mayoría de funciones, debes iniciar sesión con tu usuario. Si no tienes cuenta, contacta con el administrador del sitio para obtener acceso.</p>
+
+<hr>
+
+<h3>Créditos</h3>
+<p>Aplicación desarrollada por <strong>Gonzalo Pacheco Agredano</strong> para la asignatura <em>Servicios y Aplicaciones en Redes de Ordenadores</em> (Grado en Ingeniería de Sistemas de Telecomunicación).</p>
+
+<p>Basado en tecnologías como Django, SQLite3, Bootstrap y HTMX.</p>
+{% endblock %}

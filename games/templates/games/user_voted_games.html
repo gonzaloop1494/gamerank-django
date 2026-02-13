@@ -1,0 +1,44 @@
+{% extends 'games/base.html' %}
+{% load static %}
+{% block content %}
+<h2>Juegos que has puntuado</h2>
+<ul class="list-group">
+  {% for rating in ratings %}
+    <li class="list-group-item px-3 py-3">
+      <div class="row align-items-center">
+        <!-- Miniatura -->
+        <div class="col-md-2 text-center">
+          {% if rating.game.thumbnail %}
+            <img src="{{ rating.game.thumbnail }}" alt="{{ rating.game.title }}"
+                 class="img-fluid rounded shadow-sm" style="max-width: 100px;">
+          {% else %}
+            <img src="{% static 'img/default_cover_game.jpg' %}" alt="Sin imagen"
+                 class="img-fluid rounded shadow-sm" style="max-width: 100px;">
+          {% endif %}
+        </div>
+
+        <!-- Detalles del juego -->
+        <div class="col-md-10">
+          <h5 class="mb-1">{{ rating.game.title }}</h5>
+          <p class="mb-1">
+            <strong>Género:</strong> {{ rating.game.genre }} |
+            <strong>Plataforma:</strong> {{ rating.game.platform }}<br>
+            <strong>Tu puntuación:</strong> {{ rating.rating }}
+          </p>
+          <a href="{% url 'game_detail' rating.game.id %}" class="btn btn-sm btn-link">Ver detalles</a>
+          <form action="{% url 'toggle_follow_game' rating.game.id %}" method="post" class="d-inline">
+            {% csrf_token %}
+            {% if rating.game.id in followed_ids %}
+              <button type="submit" class="btn btn-sm btn-outline-danger">Dejar de seguir</button>
+            {% else %}
+              <button type="submit" class="btn btn-sm btn-outline-primary">Seguir</button>
+            {% endif %}
+          </form>
+        </div>
+      </div>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No has puntuado ningún juego.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,87 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+    margin: 0;
+    padding: 0 20px;
+}
+
+h2 {
+    color: #333;
+}
+
+form {
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    padding: 8px;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    padding: 8px 12px;
+    background-color: #3b82f6;
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #2563eb;
+}
+
+div {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+a {
+    color: #3b82f6;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* NAVBAR STYLES */
+nav.bg-dark {
+    background-color: #212529 !important;
+}
+
+nav.bg-dark .nav-link {
+    color: black !important;
+}
+.nav-link {
+    color: black !important;
+}
+
+nav.bg-dark .nav-link:hover {
+    color: #ffc107 !important;
+}
+
+nav.bg-light .nav-link,
+nav.bg-white .nav-link {
+    color: black !important;
+}
+
+nav.bg-light .nav-link:hover,
+nav.bg-white .nav-link:hover {
+    color: #0d6efd !important;
+}
+
+/* Footer */
+footer {
+    background-color: #f1f1f1;
+    color: #333;
+    padding: 1rem 0;
+    border-top: 1px solid #ccc;
+}
+

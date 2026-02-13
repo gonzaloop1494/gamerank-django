@@ -1,0 +1,32 @@
+{% extends 'games/base.html' %}
+{% block content %}
+<div class="container">
+  <h2 class="mb-4">Importar juegos por plataforma y fuente</h2>
+
+  <form method="get" action="{% url 'importar_juegos_por_plataforma' %}" class="row g-3">
+    <div class="col-md-4">
+      <label for="fuente" class="form-label">Fuente de datos:</label>
+      <select class="form-select" id="fuente" name="fuente" required>
+        <option value="">Selecciona una fuente</option>
+        <option value="freetogame">FreeToGame</option>
+        <option value="mmobomb">MMOBomb</option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label for="platform" class="form-label">Plataforma:</label>
+      <input type="text" class="form-control" id="platform" name="platform" placeholder="Ej: pc, browser" required>
+    </div>
+
+    <div class="col-md-4 d-flex align-items-end">
+      <button type="submit" class="btn btn-primary">Importar juegos</button>
+    </div>
+  </form>
+
+  {% if request.GET.fuente and request.GET.platform %}
+    <div class="alert alert-info mt-4">
+      Intentando importar desde <strong>{{ request.GET.fuente }}</strong> para la plataforma <strong>{{ request.GET.platform }}</strong>...
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

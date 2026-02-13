@@ -1,0 +1,66 @@
+{% extends 'games/base.html' %}
+{% block content %}
+<div class="container my-4">
+  <div class="row">
+    <!-- Imagen del juego -->
+    <div class="col-md-4 text-center">
+      {% if game.thumbnail %}
+        <img src="{{ game.thumbnail}}" class="img-fluid rounded" alt="Imagen de {{ game.title }}">
+      {% else %}
+        <p class="text-muted">Sin imagen disponible</p>
+      {% endif %}
+    </div>
+
+    <!-- Información del juego -->
+    <div class="col-md-8">
+      <h2>{{ game.title }}</h2>
+      <p><strong>Género:</strong> {{ game.genre }}</p>
+      <p><strong>Plataforma:</strong> {{ game.platform }}</p>
+      <p><strong>Desarrollador:</strong> {{ game.developer }}</p>
+      <p><strong>Publicador:</strong> {{ game.publisher }}</p>
+      <p><strong>Fecha de lanzamiento:</strong> {{ game.release_date }}</p>
+      <p><strong>Descripción:</strong> {{ game.description }}</p>
+
+      {% if user.is_authenticated %}
+        <!-- Botón seguir/dejar de seguir -->
+        <form method="POST" action="{% url 'toggle_follow_game' game.id %}" class="d-inline">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline-secondary">
+            {% if followed %}Dejar de seguir{% else %}Seguir{% endif %}
+          </button>
+        </form>
+
+        <!-- Formulario de puntuación -->
+        <form method="POST" action="{% url 'rate_game' game.id %}" class="d-inline ms-3">
+          {% csrf_token %}
+          <label for="rating">Valorar:</label>
+          <select name="puntuacion" id="rating" onchange="this.form.submit()" class="form-select d-inline w-auto">
+            {% for i in "012345"|make_list %}
+              <option value="{{ i }}" {% if user_rating|stringformat:"i" == i %}selected{% endif %}>{{ i }}</option>
+            {% endfor %}
+          </select>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Comentarios del juego -->
+  <h4>Comentarios</h4>
+  <div id="comment-container"
+       hx-get="{% url 'game_detail_htmx' game.id %}"
+       hx-trigger="every 30s"
+       hx-swap="innerHTML">
+    {% include 'games/partials/comment_list.html' with comments=comments %}
+  </div>
+
+  <!-- Formulario HTMX de comentario -->
+  <div id="comment-form-container"
+       hx-get="{% url 'comment_form_htmx' game.id %}"
+       hx-trigger="load"
+       hx-swap="innerHTML">
+    <p class="text-muted">Cargando formulario de comentario...</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'games/base.html' %}
+{% load static %}
+{% block title %}Bienvenido a GameRank{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background-image: url("{% static 'img/cover.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  .welcome-box {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 3rem;
+    border-radius: 1rem;
+    max-width: 700px;
+    margin: auto;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .btn-lg {
+    font-size: 1.25rem;
+    padding: 0.75rem 1.5rem;
+  }
+</style>
+
+<div class="container text-center my-5 welcome-box">
+  <h1 class="mb-4">🎮 Bienvenido a GameRank 🎮</h1>
+  <p class="lead">Explora los juegos disponibles o accede con tu cuenta para puntuar y comentar.</p>
+  <div class="mt-4">
+    <a href="{% url 'game_list_publica' %}" class="btn btn-outline-primary btn-lg me-3">Ver juegos sin iniciar sesión</a>
+    <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Iniciar sesión</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'games/base.html' %}
+{% load static %}
+{% block title %}Configuración del Usuario{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <h2 class="mb-4">⚙️ Configuración del Usuario</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="post" class="p-4 bg-light rounded shadow-sm">
+    {% csrf_token %}
+    <div class="mb-3">
+      {{ form.alias.label_tag }}
+      {{ form.alias }}
+    </div>
+    <div class="mb-3">
+      {{ form.tipo_letra.label_tag }}
+      {{ form.tipo_letra }}
+    </div>
+    <div class="mb-3">
+      {{ form.tamano_letra.label_tag }}
+      {{ form.tamano_letra }}
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+  </form>
+</div>
+{% endblock %}
